@@ -1,20 +1,20 @@
 # Energy-Consumption-BI
 
-##  Description du projet
-Ce projet de **Business Intelligence (BI)** vise à **analyser et valoriser la consommation d’énergies renouvelables** aux États-Unis sur la période **1973–2024**.
+## Project Description
+This **Business Intelligence (BI)** project aims to **analyze and visualize renewable energy consumption** in the United States from **1973 to 2024**.
 
-À l’aide de **Tableau**, nous avons construit un modèle décisionnel et des tableaux de bord interactifs permettant de suivre l’évolution des différentes sources d’énergie (solaire, éolienne, biomasse, etc.) et d’en dégager les tendances clés.
+Using **Tableau**, we built a decision-making model and interactive dashboards to track the evolution of different energy sources (solar, wind, biomass, etc.) and identify key trends in renewable energy consumption.
 
 ---
 
-##  Données utilisées
-**Source :** *U.S. Monthly Renewable Energy Consumption by Source and Sector (Kaggle)*  
-**Taille du dataset :** 624 lignes × 17 colonnes  
+## Dataset
+**Source:** [U.S. Monthly Renewable Energy Consumption by Source and Sector (Kaggle)](https://www.kaggle.com/datasets/alistairking/renewable-energy-consumption-in-the-u-s)  
+**Dataset size:** 624 rows × 17 columns  
 
-### Variables principales :
-- **Temporelles :** `Year`, `Month`  
-- **Catégorielle :** `Sector` (Commercial, Électricité, Industriel, Résidentiel, Transport)
-- **Mesures énergétiques :**
+### Main Variables:
+- **Temporal:** `Year`, `Month`  
+- **Categorical:** `Sector` (Commercial, Electricity, Industrial, Residential, Transport)  
+- **Energy Measures:**
   - Hydroelectric Power  
   - Solar Energy  
   - Wind Energy  
@@ -23,73 +23,62 @@ Ce projet de **Business Intelligence (BI)** vise à **analyser et valoriser la c
 
 ---
 
-##  Modélisation BI (Star Schema)
-Le modèle en étoile facilite les analyses rapides et la navigation :
+## BI Modeling (Star Schema)
+The **star schema** structure enables efficient analysis and simplified navigation.
 
-- **Table de faits :** `FactEnergyConsumption`  
-  Contient les mesures quantitatives (valeurs d’énergie consommée en GWh).
+- **Fact Table:** `FactEnergyConsumption`  
+  Contains quantitative measures (energy consumption values in GWh).
 
-- **Tables de dimensions :**
+- **Dimension Tables:**
   - `Sectors`
   - `EnergySources`
   - `Time`
 
 ---
 
-##  Indicateurs clés (KPIs)
-| KPI | Définition | Formule | Fréquence |
+## Key Performance Indicators (KPIs)
+| KPI | Definition | Formula | Frequency |
 |------|-------------|----------|------------|
-| Total Renewable Energy | Consommation totale d’énergie renouvelable | `SUM([Total Renewable Energy])` | Mensuelle / Annuelle |
-| Solar Energy Share (%) | Part de l’énergie solaire | `SUM([Solar Energy]) / SUM([Total Renewable Energy]) * 100` | Mensuelle / Annuelle |
-| Wind Energy Growth Rate (%) | Taux de croissance annuel de l’énergie éolienne | `(SUM - LOOKUP(SUM, -1)) / LOOKUP(SUM, -1) * 100` | Annuelle |
-| Total Bioenergy | Somme des énergies de biomasse et biodiesel | `SUM([Biodiesel]) + SUM([Biomass Energy]) + SUM([Waste Energy])` | Mensuelle / Annuelle |
-| Hydroelectric Power Share (%) | Part de l’énergie hydroélectrique | `SUM([Hydroelectric Power]) / SUM([Total Renewable Energy]) * 100` | Mensuelle / Annuelle |
+| Total Renewable Energy | Total renewable energy consumption | `SUM([Total Renewable Energy])` | Monthly / Annual |
+| Solar Energy Share (%) | Share of solar energy | `SUM([Solar Energy]) / SUM([Total Renewable Energy]) * 100` | Monthly / Annual |
+| Wind Energy Growth Rate (%) | Year-over-year growth in wind energy | `(SUM - LOOKUP(SUM, -1)) / LOOKUP(SUM, -1) * 100` | Annual |
+| Total Bioenergy | Total biomass and biodiesel energy | `SUM([Biodiesel]) + SUM([Biomass Energy]) + SUM([Waste Energy])` | Monthly / Annual |
+| Hydroelectric Power Share (%) | Share of hydroelectric power | `SUM([Hydroelectric Power]) / SUM([Total Renewable Energy]) * 100` | Monthly / Annual |
 
 ---
 
-##  Objectifs analytiques
-- Identifier la **part des énergies renouvelables** dans la consommation totale.
-- Suivre l’**évolution par source** (solaire, biomasse, etc.).
-- Détecter les **tendances saisonnières et régionales**.
-- Fournir une **visualisation claire et interactive** des données énergétiques.
+## Analytical Objectives
+- Identify the **share of renewable energies** in total consumption.  
+- Track **evolution by energy source** (solar, biomass, etc.).  
+- Detect **seasonal and regional trends**.  
+- Provide a **clear and interactive visualization** of energy consumption data.
 
 ---
 
-## Outils et méthodes
-- **Tableau** → Création du modèle BI et des dashboards.
-- **Power BI** *(optionnel)* → Comparaison de visualisations.
-- **Trello / Notion** → Gestion agile des tâches.
-- **Teams** → Communication et coordination de l’équipe.
-- **Méthodologie Scrum** → Organisation en sprints courts.
+## Tools and Methods
+- **Tableau** – BI modeling and dashboard creation  
+- **Power BI** *(optional)* – Visualization comparison  
+- **Trello / Notion** – Agile task management  
+- **Microsoft Teams** – Communication and collaboration  
+- **Scrum methodology** – Sprint-based project organization
 
 ---
 
-##  Contenu du dépôt
-- `tableaubi.twbx` : fichier Tableau principal contenant le modèle et les dashboards.
-- `1_presentation_bi.pdf` : présentation de l’équipe et de l’organisation agile.
-- `2_presentation_bi.pdf` : présentation technique, schéma en étoile et KPI.
-- *(optionnel)* `data/` : dossier contenant le dataset utilisé.
+## Tableau Dashboards
+The dashboards include:
+- **Temporal evolution** of energy consumption  
+- **Comparison by sector and energy source**  
+- **Seasonal heatmaps**  
+- **Sector ranking based on consumption**
 
 ---
 
-##  Dashboards Tableau
-Les tableaux de bord incluent :
-- **Évolution temporelle** de la consommation énergétique.
-- **Comparaison par secteur et source d’énergie.**
-- **Heatmaps saisonnières.**
-- **Classement des secteurs selon la consommation.**
+## Expected Outcomes
+- Clear visualization of the U.S. energy transition.  
+- Identification of the most dynamic renewable energy sources.  
+- Tracking of the growing share of renewables over time.
 
 ---
 
-##  Résultats attendus
-- Visualisation claire de la transition énergétique américaine.
-- Identification des sources d’énergie les plus dynamiques.
-- Suivi de la part croissante des énergies renouvelables.
-
----
-
-##  Licence
-Projet académique – utilisation à des fins éducatives uniquement.
-
-
-
+## License
+Academic project – for educational purposes only.
